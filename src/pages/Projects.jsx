@@ -8,7 +8,7 @@ export default function Projects() {
     <>
       <SEO
         title="Projects — Aindra Moh"
-        description="A selection of digital products, SaaS applications, UX experiments, and interactive web builds designed and built by Aindra Moh."
+        description="Explore digital products, SaaS projects, UX/UI work, and interactive web experiences built by Aindra Moh."
         path="/projects"
       />
       <main>
