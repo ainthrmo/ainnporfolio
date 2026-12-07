@@ -8,7 +8,7 @@ export default function Lab() {
     <>
       <SEO
         title="Lab — Aindra Moh"
-        description="Interactive experiments, prototypes, and creative code exploration by Aindra Moh."
+        description="Explore interactive experiments, creative coding, prototypes, and web experiments by product builder Aindra Moh."
         path="/lab"
       />
       <main>
