@@ -7,7 +7,7 @@ export default function MossqrCaseStudy() {
     <>
       <SEO
         title="MOSSQR Case Study — Aindra Moh"
-        description="Case study on MOSSQR: turning restaurant menus into a visual selling experience. Product thinking, UX design, and engineering by Aindra Moh."
+        description="Explore the MOSSQR case study by Aindra Moh, covering the product problem, visual menu experience, product thinking, UX design, and frontend development."
         path="/projects/mossqr"
       />
       <main>
