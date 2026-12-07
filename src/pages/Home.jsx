@@ -10,8 +10,8 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="Aindra Moh — Designer & Developer"
-        description="Aindra Moh is a designer and developer building digital products, SaaS experiences, and interactive web experiences."
+        title="Aindra Moh | Product Builder"
+        description="Aindra Moh is a product builder creating digital products and web experiences through product thinking, UX/UI design, and frontend development."
         path="/"
       />
       <main>
