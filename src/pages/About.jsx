@@ -7,7 +7,7 @@ export default function About() {
     <>
       <SEO
         title="About — Aindra Moh"
-        description="Background, product thinking philosophy, and design and engineering focus of Aindra Moh, Designer & Developer."
+        description="Learn about Aindra Moh, a product builder focused on product thinking, UX/UI design, frontend development, and building useful digital experiences."
         path="/about"
       />
       <main>
