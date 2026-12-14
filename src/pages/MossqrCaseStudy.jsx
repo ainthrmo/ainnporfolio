@@ -93,7 +93,7 @@ export default function MossqrCaseStudy() {
             <p className="ascii-note" style={{ marginTop: 12 }}>
               It should help <strong>sell</strong> the food.
             </p>
-            <div style={{ marginTop: 20, padding: "16px 20px", border: "1px solid var(--border)", background: "rgba(255,255,255,0.02)" }}>
+            <div style={{ marginTop: 20, padding: "16px 20px", border: "1px solid var(--border)", background: "var(--bg)" }}>
               <p className="ascii-note" style={{ margin: 0, fontSize: "1rem", fontWeight: "bold", letterSpacing: "0.05em" }}>
                 Make the food easier to understand,<br />
                 easier to discover,<br />
@@ -153,7 +153,7 @@ export default function MossqrCaseStudy() {
             <p className="ascii-note" style={{ marginBottom: 20 }}>
               The visual element is central to the product — but the goal isn't perfect AI food photography.
             </p>
-            <div style={{ padding: "16px 20px", border: "1px solid var(--border)", marginBottom: 24, background: "rgba(255,255,255,0.02)" }}>
+            <div style={{ padding: "16px 20px", border: "1px solid var(--border)", marginBottom: 24, background: "var(--bg)" }}>
               <p className="ascii-note" style={{ margin: 0, fontWeight: "bold" }}>
                 Make the food visually appealing enough to communicate its real character — while remaining believable and trustworthy.
               </p>
@@ -231,7 +231,7 @@ export default function MossqrCaseStudy() {
                   { version: "v1.0", label: "Visual Selling Experience", note: "The menu as a tool to communicate the food, not just list it.", highlight: true },
                 ].map((step, i) => (
                   <div key={step.version} style={{
-                    borderLeft: `3px solid ${step.highlight ? "var(--border)" : "rgba(255,255,255,0.2)"}`,
+                    borderLeft: "3px solid var(--border)",
                     paddingLeft: 20,
                     paddingBottom: i === 3 ? 0 : 24,
                     opacity: step.highlight ? 1 : 0.6,
@@ -311,7 +311,7 @@ export default function MossqrCaseStudy() {
               </div>
             </div>
 
-            <div className="ascii-card" style={{ marginTop: 24, borderColor: "rgba(255,255,255,0.3)" }}>
+            <div className="ascii-card" style={{ marginTop: 24, borderColor: "var(--border)" }}>
               <p style={{ fontSize: "0.6rem", opacity: 0.5, letterSpacing: "0.2em", marginBottom: 8 }}>[ HONEST_DISCLAIMER ]</p>
               <p className="ascii-note" style={{ margin: 0, opacity: 0.8 }}>
                 No revenue numbers, conversion rates, or restaurant counts are presented here. The product is in early-stage MVP. Real-world data is the next step.

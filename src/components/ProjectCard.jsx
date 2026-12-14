@@ -20,8 +20,8 @@ export default function ProjectCard({ project, index = 0, baseDelay = 0 }) {
           {project.status === "IN_PROGRESS" && (
             <span style={{ 
               fontSize: '0.6rem', 
-              color: '#ffcc00', 
-              border: '1px solid #ffcc00', 
+              color: 'var(--r)',
+              border: '1px solid var(--r)',
               padding: '2px 6px',
               letterSpacing: '0.1em'
             }}>

@@ -20,9 +20,9 @@ class ErrorBoundary extends React.Component {
         <div style={{ 
           padding: "40px", 
           textAlign: "center", 
-          color: "white", 
+          color: "var(--w)",
           fontFamily: "monospace",
-          backgroundColor: "#000",
+          backgroundColor: "var(--k)",
           height: "100vh",
           display: "flex",
           flexDirection: "column",
