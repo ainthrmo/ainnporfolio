@@ -1,13 +1,10 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router-dom";
 
 const SITE_URL = "https://portfolio-ainn.vercel.app";
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
 
-export default function SEO({ title, description, path = "" }) {
-  const location = useLocation();
-  const currentPath = path || location.pathname;
-  const canonicalUrl = `${SITE_URL}${currentPath === "/" ? "/" : currentPath}`;
+export default function SEO({ title, description, path = "/" }) {
+  const canonicalUrl = `${SITE_URL}${path}`;
 
   useEffect(() => {
     if (title) {

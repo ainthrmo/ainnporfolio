@@ -32,20 +32,68 @@ const PROJECTS = [
   },
 ];
 
-// Add published episodes ({ title, link, length }) to display the Vlogs section
-const VLOGS = [];
-
-// Add a real quote ({ quote, name, business }) to display the Kind words section
-const TESTIMONIAL = null;
+const NAV_ITEMS = [
+  { id: "services", label: "Services" },
+  { id: "work", label: "Work" },
+  { id: "about", label: "About" },
+  { id: "contact", label: "Contact" },
+];
 
 export default function Home() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [formStatus, setFormStatus] = useState({ type: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
+  const [activeSection, setActiveSection] = useState("top");
+
+  useEffect(() => {
+    const ids = ["top", ...NAV_ITEMS.map((item) => item.id)];
+    let frame = 0;
+
+    const updateActive = () => {
+      frame = 0;
+      const line = window.scrollY + window.innerHeight * 0.35;
+      let current = "top";
+
+      ids.forEach((id) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top + window.scrollY <= line) {
+          current = id;
+        }
+      });
+
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4
+      ) {
+        current = "contact";
+      }
+
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
+
+    const handleScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateActive);
+    };
+
+    updateActive();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
     const targets = document.querySelectorAll("[data-reveal]");
     if (!targets.length) return;
+
+    if (!("IntersectionObserver" in window)) {
+      targets.forEach((el) => el.classList.add("is-in"));
+      return;
+    }
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -145,6 +193,7 @@ export default function Home() {
         description="Aindra Moh is a product builder creating digital products and web experiences through product thinking, UX/UI design, and frontend development."
         path="/"
       />
+      <div className="scroll-progress" aria-hidden="true" />
       <div className="grid" aria-hidden="true">
         <i></i>
         <i></i>
@@ -162,10 +211,16 @@ export default function Home() {
           <span className="site-role">Designer &amp; developer</span>
         </div>
         <nav aria-label="Sections">
-          <a href="#services">Services</a>
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={activeSection === item.id ? "is-active" : undefined}
+              aria-current={activeSection === item.id ? "true" : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
       </header>
 
@@ -222,10 +277,15 @@ export default function Home() {
 
       <section id="services">
         <main className="section-shell">
-          <h2>Services</h2>
-          <div className="rows" data-reveal="">
-            {SERVICES.map((service) => (
-              <div className="row-item" key={service.label}>
+          <h2 data-reveal="">Services</h2>
+          <div className="rows">
+            {SERVICES.map((service, index) => (
+              <div
+                className="row-item"
+                key={service.label}
+                data-reveal=""
+                style={{ "--delay": `${index * 0.06}s` }}
+              >
                 <div className="row-label meta">{service.label}</div>
                 <div className="row-body">
                   <p>{service.description}</p>
@@ -238,13 +298,14 @@ export default function Home() {
 
       <section id="work">
         <main className="section-shell">
-          <h2>Work</h2>
+          <h2 data-reveal="">Work</h2>
           <div className="work-list">
-            {PROJECTS.map((project) => (
+            {PROJECTS.map((project, index) => (
               <article
                 className="work-item"
                 key={project.title}
                 data-reveal=""
+                style={{ "--delay": `${index * 0.06}s` }}
               >
                 <a
                   className="work-thumb"
@@ -285,92 +346,46 @@ export default function Home() {
         </main>
       </section>
 
-      {VLOGS.length > 0 && (
-        <section id="vlogs">
-          <main className="section-shell">
-            <h2>Vlogs</h2>
-            <div className="stage">
-              <div className="vlogs">
-                <div className="red" data-reveal="">
-                  <h3>Vlogs</h3>
-                  <p>
-                    Short videos from my desk: how I design, build and run a
-                    product on my own.
-                  </p>
-                </div>
-                {VLOGS.map((vlog) => (
-                  <a
-                    className="v"
-                    key={vlog.title}
-                    href={vlog.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    data-reveal=""
-                  >
-                    <div className="vt"></div>
-                    <div>
-                      <strong>{vlog.title}</strong>
-                      <span className="meta">{vlog.length}</span>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            </div>
-          </main>
-        </section>
-      )}
-
       <section id="about">
         <main className="section-shell">
-          <h2>About</h2>
+          <h2 data-reveal="">About</h2>
         </main>
         <div className="about">
           <div className="red" data-reveal="">
             <h3>Clear thinking from strategy to launch.</h3>
-              <p>
-                I design and build digital products from strategy through
-                launch, combining product thinking, interface design, and
-                front-end development.
-              </p>
-              <p>
-                My work turns complex ideas into clear, useful experiences
-                that are easier to understand and act on.
-              </p>
-            </div>
-            <div className="side meta">
-              <p>
-                <b>Capabilities</b>Product design
-                <br />
-                UX direction
-                <br />
-                React development
-                <br />
-                Launch-ready implementation
+            <p>
+              I design and build digital products from strategy through launch,
+              combining product thinking, interface design, and front-end
+              development.
+            </p>
+            <p>
+              My work turns complex ideas into clear, useful experiences that
+              are easier to understand and act on.
+            </p>
+          </div>
+          <div
+            className="side meta"
+            data-reveal=""
+            style={{ "--delay": "0.08s" }}
+          >
+            <p>
+              <b>Capabilities</b>Product design
+              <br />
+              UX direction
+              <br />
+              React development
+              <br />
+              Launch-ready implementation
             </p>
           </div>
         </div>
       </section>
 
-      {TESTIMONIAL && (
-        <section id="kind-words">
-          <main className="section-shell">
-            <h2>Kind words</h2>
-            <blockquote className="testimonial" data-reveal="">
-              <p>“{TESTIMONIAL.quote}”</p>
-              <footer className="meta">
-                <b>{TESTIMONIAL.name}</b>
-                {TESTIMONIAL.business}
-              </footer>
-            </blockquote>
-          </main>
-        </section>
-      )}
-
       <section id="contact">
         <main className="section-shell">
-          <h2>Contact</h2>
-          <div className="contact-split" data-reveal="">
-            <div className="contact-left">
+          <h2 data-reveal="">Contact</h2>
+          <div className="contact-split">
+            <div className="contact-left" data-reveal="">
               <h3>Let’s build something clear.</h3>
               <p>
                 Tell me what you sell, who visits, and what you want them to do.
@@ -427,7 +442,13 @@ export default function Home() {
               </div>
             </div>
 
-            <form className="contact-form" onSubmit={handleSubmit} noValidate>
+            <form
+              className="contact-form"
+              onSubmit={handleSubmit}
+              noValidate
+              data-reveal=""
+              style={{ "--delay": "0.08s" }}
+            >
               <label className="meta">
                 <span>Name</span>
                 <input
@@ -479,7 +500,7 @@ export default function Home() {
         </main>
       </section>
 
-      <footer className="site-footer meta">
+      <footer className="site-footer meta" data-reveal="">
         <div>
           <b>Portfolio</b>Aindra Moh · 2026
         </div>
