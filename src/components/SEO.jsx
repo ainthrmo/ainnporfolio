@@ -24,6 +24,7 @@ export default function SEO({ title, description, path = "/" }) {
       element.setAttribute("content", content);
     };
 
+    setMeta("name", "title", title);
     setMeta("name", "description", description);
     setMeta("name", "author", "Aindra Moh");
     setMeta("property", "og:type", "website");

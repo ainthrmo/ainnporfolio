@@ -1,36 +1,29 @@
 # Aindra Moh — Portfolio
 
-Personal portfolio for Aindra Moh, an independent designer and developer based in Myanmar.
+Personal portfolio for Aindra Moh, a Product Builder based in Myanmar.
 
-The site is a single-page editorial portfolio built around strong typography, generous whitespace, responsive layouts, and a strictly limited black, white, and red palette.
+The site is a single-page editorial portfolio built around clear typography, generous whitespace, and a strictly limited black, white, and red palette.
 
 ## Highlights
 
-- Conversion-focused hero section
-- Responsive editorial layout for desktop, tablet, and mobile
-- Selected work showcase featuring [MOSSQR](https://getmossqr.com)
-- Services, capabilities, About, and contact sections
+- Product Builder positioning: product thinking, UX/UI design, and frontend development
+- Selected work case study for [MOSS MENU](https://getmossqr.com), a digital menu product for restaurants
+- Honest, non-inflated presentation: no fabricated metrics, testimonials, or clients
+- What I Do, About, Process (Understand → Define → Design → Build), and Contact sections
 - Contact form with a direct email fallback (no backend required)
-- Accessible keyboard focus states
-- Reduced-motion support
-- Lightweight opacity and transform-based animations
-- SEO metadata and social sharing information
+- Semantic landmarks, skip link, and accessible keyboard focus states
+- Reduced-motion support and lightweight reveal animations
+- SEO metadata, Open Graph tags, and JSON-LD structured data
 
 ## Design direction
 
-The visual system uses only three interface colors:
+The interface uses only three colors:
 
 - Black — `#000000`
 - White — `#FFFFFF`
-- Red — `#D71920`
+- Red — `#D71920` (accents, active states, and emphasis only)
 
-The layout follows BAPRC principles:
-
-- **Balance** through structured grid composition
-- **Alignment** through consistent page gutters and content widths
-- **Proximity** through intentional grouping of related content
-- **Repetition** through shared section, metadata, and CTA patterns
-- **Contrast** through typography, scale, and restrained red accents
+The layout follows editorial principles: a consistent 12-column grid, restrained type scale, long-form reading measures, and quiet interactions over decorative animation.
 
 ## Tech stack
 
@@ -45,10 +38,20 @@ The layout follows BAPRC principles:
 ```text
 src/
 ├── components/
-│   ├── ErrorBoundary.jsx   Catches render errors and shows a fallback
-│   └── SEO.jsx             Document title, meta tags, and canonical URL
+│   ├── About.jsx           About section with a small portrait
+│   ├── Contact.jsx         Contact details and form
+│   ├── ErrorBoundary.jsx    Catches render errors and shows a fallback
+│   ├── Footer.jsx          Site footer
+│   ├── Header.jsx          Sticky header, navigation, and skip link
+│   ├── Hero.jsx            Name, title, positioning statement, CTAs
+│   ├── Process.jsx         Understand → Define → Design → Build
+│   ├── SEO.jsx             Document title, meta tags, and canonical URL
+│   ├── SelectedWork.jsx    Project case studies and volunteering note
+│   └── WhatIDo.jsx         Focus areas
+├── data/
+│   └── portfolio.js        All page content and contact links
 ├── pages/
-│   └── Home.jsx            The full portfolio page and contact form
+│   └── Home.jsx            Page composition and scroll behavior
 ├── App.jsx                 Application entry component
 ├── main.jsx                React entry point
 └── index.css               Global design system and responsive styles
@@ -63,11 +66,13 @@ public/
 
 ## Content updates
 
-All page content lives in `src/pages/Home.jsx`:
+All page content lives in `src/data/portfolio.js`:
 
-- `PROFILE_PHOTO_URL` — hero portrait path (set to `""` to hide the photo)
-- `FORMSPREE_ENDPOINT` — optional Formspree URL for direct form submissions; leave empty to fall back to `mailto:`
-- `SERVICES` / `PROJECTS` — services list and selected work entries
+- `PROFILE` — name, title, statement, photo path, volunteering placeholder (`"----"`), and optional Formspree endpoint
+- `NAV_ITEMS` — section navigation
+- `FEATURED_PROJECTS` — selected work entries (overview, problem, decisions, status)
+- `FOCUS_AREAS` / `PROCESS_STEPS` — What I Do and Process copy
+- `CONTACT_LINKS` — email, messaging, and social links
 
 Site-wide SEO defaults live in `index.html` and `src/components/SEO.jsx`.
 
@@ -113,7 +118,7 @@ The CSP allows one inline script: the JSON-LD block in `index.html`, identified 
 npm run csp:hash
 ```
 
-There is no backend, authentication, cookies, or client-side data storage. The contact form uses a `mailto:` fallback, or Formspree if `FORMSPREE_ENDPOINT` is set (`https://formspree.io` is allow-listed in `connect-src`).
+There is no backend, authentication, cookies, or client-side data storage. The contact form uses a `mailto:` fallback, or Formspree if `PROFILE.formspreeEndpoint` is set (`https://formspree.io` is allow-listed in `connect-src`).
 
 ## Contact
 
