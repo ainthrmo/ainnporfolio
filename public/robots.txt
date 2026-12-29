@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio-ainn.vercel.app/sitemap.xml
+Sitemap: https://www.aindramoh.com/sitemap.xml
