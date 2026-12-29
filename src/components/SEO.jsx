@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const SITE_URL = "https://portfolio-ainn.vercel.app";
+const SITE_URL = "https://www.aindramoh.com";
 const DEFAULT_IMAGE = `${SITE_URL}/og-image.png`;
 
 export default function SEO({ title, description, path = "/" }) {
